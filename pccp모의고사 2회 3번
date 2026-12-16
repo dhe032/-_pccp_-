@@ -1,0 +1,35 @@
+#include <stdio.h>
+#include <stdbool.h>
+#include <stdlib.h>
+
+// menu_len은 배열 menu의 길이입니다.
+// order_len은 배열 order의 길이입니다.
+int solution(int menu[], size_t menu_len, int order[], size_t order_len, int k) {
+    int answer = 0;
+    int finish[10000]={0.};//음료받고 나간시간 저장
+    int arrive; //손님 도착 시작
+    int head=0; // 아직 카페에 남아있는 손님의 위치(시간)
+    int start=0;//음료 제조시작 시
+    for(int i=0;i<order_len;i++){ // 손님 확인 반복문
+        arrive=i*k; //손님이 일정 k마다 들어옴
+        while(head < i && finish[head]<=arrive){ //i는 현재도착한 손님의 배열번호
+            head++; //이미 나간손님 제외 
+        }
+        if(i==0){ //첫번째 손님이므로 도착시간과 음료제작시작시간이 같음
+            start=arrive;
+        }
+        else if(arrive > finish[i-1]){ //손님이 도착한시간이 전손님 음료 끝나고 온경우
+            start=arrive;
+        }
+        else{
+            start=finish[i-1]; //나머지경우는 전에손님끝나고 바로 제작
+        }
+        finish[i]=start+menu[order[i]]; // 음료완성시간=시작시간+메뉴제작시간
+        int cnt = i-head+1;//현제 가게안에 있는 손님 i번째손님-나간손님+1
+        if(cnt>answer){
+            //cnt한 손님수가 answer안에있는 손님수보다 큰경우 answer에 cnt 대입
+            answer=cnt;
+        }
+    }
+    return answer;
+}
