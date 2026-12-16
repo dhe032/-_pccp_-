@@ -1,0 +1,45 @@
+### 프로그래머스 pccp 모의고사 2회 2번 ####
+
+#include <stdio.h>
+#include <stdbool.h>
+#include <stdlib.h>
+// ability_len은 배열 ability의 길이입니다.
+int solution(int ability[], size_t ability_len, int number) {
+    int answer=0;
+    int min1=0,min2=0;
+    int i1,i2;
+    int sum=0;
+    while(number--){
+        if(ability[0] < ability[1]){
+            min1=ability[0];
+            i1=0;
+            min2=ability[1];
+            i2=1;
+        }
+        else{
+            min2=ability[0];
+            i2=0;
+            min1=ability[1];
+            i1=1;  
+        }
+        for(int i=2;i<ability_len;i++){
+            if(min1>ability[i]){
+                min2=min1;
+                i2=i1;
+                min1=ability[i];
+                i1=i;
+            }
+            else if(min2>ability[i]){
+                min2=ability[i];
+                i2=i;
+            }
+        }
+        sum = min1+min2;
+        ability[i1]=sum;
+        ability[i2]=sum;
+    }
+    for(int i=0;i<ability_len;i++){
+        answer+=ability[i];
+    }
+    return answer;
+}
