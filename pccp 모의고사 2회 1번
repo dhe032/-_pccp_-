@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <stdbool.h>
+#include <stdlib.h>
+
+// 파라미터로 주어지는 문자열은 const로 주어집니다. 변경하려면 문자열을 복사해서 사용하세요.
+int* solution(const char* command) {
+    int x=0,y=0; // x,y 좌표
+    int dir =0; // 방향 처음은 위쪽=0
+    int dx[4]={0,1,0,-1}; // 방향별 이동 
+    int dy[4]={1,0,-1,0};
+    for(int i=0;i<command[i] != '\0'; i++){ // 코맨드 널문자 나오기전까지 ㄱ
+        if(command[i]=='R'){ //R방향으로 보는방향만 바뀜 / 위치바뀌는거 X
+            dir=(dir+1)%4;
+        }
+        else if(command[i]=='L'){ //L방향으로 보는방향 바뀜
+            dir=(dir+3)%4;
+        }
+        else if(command[i]=='G'){//바라보는방향으로 직진 1칸 할때
+            x+=dx[dir];
+            y+=dy[dir];
+        }
+        else if(command[i]=='B'){//바라보는방향으로 후진 1칸 할때
+            x-=dx[dir];
+            y-=dy[dir];
+        }
+    }
+    // 결과를 저장할 배열 생성(동적할당)
+    int* answer=(int*)malloc(sizeof(int)*2);// 정수 2개니까 (int*)malloc(sizeof(int)*2);
+    answer[0]=x; //위에 for문에서 구한 x좌표를 동적배열받은 answer배열에 첫번째칸에 삽입
+    answer[1]=y;//위에 for문에서 구한 y좌표를 동적배열받은 answer배열에 두번째칸에 삽입
+
+    return answer; //답안 answer배열 반환
+}
