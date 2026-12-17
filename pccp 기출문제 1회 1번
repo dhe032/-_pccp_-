@@ -1,0 +1,58 @@
+### pccp 기출문제 1회 1번###
+
+
+#include <stdio.h>
+#include <stdbool.h>
+#include <stdlib.h>
+
+int solution(int bandage[], size_t bandage_len, int health, int** attacks, size_t attacks_rows, size_t attacks_cols) {
+
+    int answer = 0;
+    int time = 0;
+    int i = 0;
+    int full_recovery_time = 0;
+    int move_health = health;
+
+    while(time < attacks[attacks_rows - 1][0]) {
+
+        time++;
+
+        if(i < attacks_rows && time == attacks[i][0]) {
+
+            move_health -= attacks[i][1];
+
+            if(move_health <= 0) {
+                return -1;
+            }
+
+            full_recovery_time = 0;
+            i++;
+        }
+
+        else {
+
+            move_health += bandage[1];
+
+            if(move_health > health) {
+                move_health = health;
+            }
+
+            full_recovery_time++;
+
+            if(full_recovery_time == bandage[0]) {
+
+                full_recovery_time = 0;
+
+                move_health += bandage[2];
+
+                if(move_health > health) {
+                    move_health = health;
+                }
+            }
+        }
+    }
+
+    answer = move_health;
+
+    return answer;
+}
